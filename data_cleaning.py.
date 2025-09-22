@@ -1,0 +1,43 @@
+# data_cleaning.py
+
+# 📦 Import necessary libraries
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# 🗂️ Load your dataset
+# Replace 'your_dataset.csv' with the actual file name
+df = pd.read_csv('Titanic-Dataset.csv')
+
+# 🔍 Initial exploration
+print("First 5 rows:")
+print(df.head())
+
+print("\nMissing values:")
+print(df.isnull().sum())
+
+print("\nData types:")
+print(df.dtypes)
+
+# 🧼 Handle missing values
+# Example: Fill numeric columns with mean
+df.fillna(df.mean(numeric_only=True), inplace=True)
+
+# 🎭 Encode categorical variables
+# Example: One-hot encoding
+df = pd.get_dummies(df, drop_first=True)
+
+# 📏 Scale numerical features
+from sklearn.preprocessing import StandardScaler
+scaler = StandardScaler()
+scaled_features = scaler.fit_transform(df.select_dtypes(include=[np.number]))
+df_scaled = pd.DataFrame(scaled_features, columns=df.select_dtypes(include=[np.number]).columns)
+
+# 📊 Visualize outliers
+plt.figure(figsize=(10, 6))
+sns.boxplot(data=df_scaled)
+plt.title("Outlier Detection")
+plt.xticks(rotation=90)
+plt.tight_layout()
+plt.show()
